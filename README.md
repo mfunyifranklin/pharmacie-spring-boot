@@ -57,3 +57,10 @@ S7 tableau de bord (6 indicateurs) · S8 journal des actions (`/journal`, réser
 ## Architecture
 `config` (sécurité, comptes de test) · `entity` · `repository` · `service` (règles métier) · `controller` · `dto` · `exception`
 · `resources/templates` (vues Thymeleaf).
+
+## Version en ligne (démonstration)
+Le projet contient un `Dockerfile` et un profil Spring `demo` (base H2 en mémoire, données de démonstration créées au démarrage).
+Il est déployé gratuitement sur Render (service web Docker). Le service se met en veille après 15 minutes sans visite :
+le premier chargement peut prendre environ une minute. Les données de la version en ligne sont réinitialisées à chaque redémarrage.
+
+Lancer la version démo en local : `mvn spring-boot:run -Dspring-boot.run.profiles=demo` (sans MySQL).
