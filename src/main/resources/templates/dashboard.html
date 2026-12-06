@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments :: head('Tableau de bord')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <h1 class="h3 mb-4">Tableau de bord</h1>
+    <div class="row g-3">
+        <div class="col-md-4"><div class="card text-bg-light h-100"><div class="card-body">
+            <div class="text-muted">Médicaments au catalogue</div>
+            <div class="display-6" th:text="${nbMedicaments}">0</div></div></div></div>
+        <div class="col-md-4"><div class="card text-bg-light h-100"><div class="card-body">
+            <div class="text-muted">Ventes aujourd'hui</div>
+            <div class="display-6" th:text="${nbVentesJour}">0</div></div></div></div>
+        <div class="col-md-4"><div class="card text-bg-success h-100"><div class="card-body">
+            <div>Chiffre d'affaires du jour</div>
+            <div class="display-6"><span th:text="${#numbers.formatDecimal(caJour, 1, 'WHITESPACE', 0, 'COMMA')}">0</span> FCFA</div></div></div></div>
+        <div class="col-md-4"><div class="card h-100" th:classappend="${nbAlertesStock > 0} ? 'border-warning' : ''"><div class="card-body">
+            <div class="text-muted">Médicaments sous le stock minimum</div>
+            <div class="display-6" th:text="${nbAlertesStock}">0</div></div></div></div>
+        <div class="col-md-4"><div class="card h-100" th:classappend="${nbLotsProches > 0} ? 'border-warning' : ''"><div class="card-body">
+            <div class="text-muted">Lots proches de la péremption</div>
+            <div class="display-6" th:text="${nbLotsProches}">0</div></div></div></div>
+        <div class="col-md-4"><div class="card h-100" th:classappend="${nbLotsPerimes > 0} ? 'border-danger' : ''"><div class="card-body">
+            <div class="text-muted">Lots périmés encore en stock</div>
+            <div class="display-6" th:text="${nbLotsPerimes}">0</div></div></div></div>
+    </div>
+    <div class="mt-4">
+        <a class="btn btn-success" th:href="@{/ventes/nouvelle}">Nouvelle vente</a>
+        <a class="btn btn-outline-secondary" sec:authorize="hasAnyRole('PHARMACIEN','ADMIN')" th:href="@{/alertes}">Voir les alertes</a>
+    </div>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

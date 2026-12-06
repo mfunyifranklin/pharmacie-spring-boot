@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Ticket de caisse')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4" style="max-width: 480px;">
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="card"><div class="card-body font-monospace">
+        <h2 class="h5 text-center">PHARMACIE – TICKET DE CAISSE</h2>
+        <hr>
+        <div>Ticket n° <span th:text="${vente.id}"></span></div>
+        <div>Date : <span th:text="${#temporals.format(vente.dateVente, 'dd/MM/yyyy HH:mm')}"></span></div>
+        <div>Vendeur : <span th:text="${vente.vendeur.nomComplet}"></span></div>
+        <div th:if="${vente.numeroOrdonnance}">Ordonnance : <span th:text="${vente.numeroOrdonnance}"></span></div>
+        <hr>
+        <table class="table table-sm table-borderless mb-0">
+            <tr th:each="l : ${vente.lignes}">
+                <td><span th:text="${l.medicament.nom}"></span><br><small class="text-muted" th:text="'lot ' + ${l.lot.numero}"></small></td>
+                <td class="text-end" th:text="${l.quantite} + ' x ' + ${#numbers.formatDecimal(l.prixUnitaire, 1, 'WHITESPACE', 0, 'COMMA')}"></td>
+                <td class="text-end" th:text="${#numbers.formatDecimal(l.sousTotal, 1, 'WHITESPACE', 0, 'COMMA')}"></td>
+            </tr>
+        </table>
+        <hr>
+        <div class="d-flex justify-content-between fw-bold"><span>TOTAL</span>
+            <span><span th:text="${#numbers.formatDecimal(vente.total, 1, 'WHITESPACE', 0, 'COMMA')}"></span> FCFA</span></div>
+        <hr>
+        <div class="text-center">Merci de votre visite !</div>
+    </div></div>
+    <div class="mt-3 d-print-none">
+        <button class="btn btn-success" onclick="window.print()">Imprimer</button>
+        <a class="btn btn-outline-secondary" th:href="@{/ventes/nouvelle}">Nouvelle vente</a>
+        <a class="btn btn-outline-secondary" th:href="@{/ventes}">Liste des ventes</a>
+    </div>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

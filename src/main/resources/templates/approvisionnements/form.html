@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Réception')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4" style="max-width: 640px;">
+    <h1 class="h3 mb-3">Réception d'un approvisionnement</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form th:action="@{/approvisionnements}" th:object="${form}" method="post">
+        <div class="mb-3"><label class="form-label">Fournisseur</label>
+            <select class="form-select" th:field="*{fournisseurId}" th:errorclass="is-invalid">
+                <option value="">-- Choisir --</option>
+                <option th:each="f : ${fournisseurs}" th:value="${f.id}" th:text="${f.nom}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{fournisseurId}"></div></div>
+        <div class="mb-3"><label class="form-label">Médicament</label>
+            <select class="form-select" th:field="*{medicamentId}" th:errorclass="is-invalid">
+                <option value="">-- Choisir --</option>
+                <option th:each="m : ${medicaments}" th:value="${m.id}" th:text="${m.nom + ' (' + m.dci + ')'}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{medicamentId}"></div></div>
+        <div class="mb-3"><label class="form-label">Numéro de lot</label>
+            <input class="form-control" th:field="*{numeroLot}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{numeroLot}"></div></div>
+        <div class="row">
+            <div class="col-md-6 mb-3"><label class="form-label">Quantité reçue</label>
+                <input class="form-control" type="number" th:field="*{quantite}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{quantite}"></div></div>
+            <div class="col-md-6 mb-3"><label class="form-label">Date de péremption</label>
+                <input class="form-control" type="date" th:field="*{datePeremption}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{datePeremption}"></div></div>
+        </div>
+        <button class="btn btn-success" type="submit">Enregistrer la réception</button>
+        <a class="btn btn-outline-secondary" th:href="@{/approvisionnements}">Annuler</a>
+    </form>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Journal')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <h1 class="h3 mb-3">Journal des actions</h1>
+    <table class="table table-sm table-striped">
+        <thead class="table-light"><tr><th>Date</th><th>Utilisateur</th><th>Action</th><th>Détails</th></tr></thead>
+        <tbody>
+        <tr th:each="j : ${page.content}">
+            <td th:text="${#temporals.format(j.dateAction, 'dd/MM/yyyy HH:mm:ss')}"></td>
+            <td th:text="${j.utilisateur}"></td><td th:text="${j.action}"></td><td th:text="${j.details}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <nav th:replace="~{fragments :: pager(${page}, ${base})}"></nav>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

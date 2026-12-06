@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Rapport journalier')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <h1 class="h3 mb-3">Rapport des ventes journalier</h1>
+    <form class="row g-2 mb-3" th:action="@{/rapports/journalier}" method="get">
+        <div class="col-auto"><input class="form-control" type="date" name="date" th:value="${jour}"></div>
+        <div class="col-auto"><button class="btn btn-outline-success" type="submit">Afficher</button></div>
+        <div class="col-auto"><button class="btn btn-outline-secondary" type="button" onclick="window.print()">Imprimer</button></div>
+    </form>
+    <p class="lead">Ventes du <strong th:text="${#temporals.format(jour, 'dd/MM/yyyy')}"></strong> :
+        <strong th:text="${#lists.size(ventes)}"></strong> vente(s), chiffre d'affaires
+        <strong><span th:text="${#numbers.formatDecimal(total, 1, 'WHITESPACE', 0, 'COMMA')}"></span> FCFA</strong></p>
+    <table class="table table-striped">
+        <thead class="table-light"><tr><th>N°</th><th>Heure</th><th>Vendeur</th><th>Articles</th><th>Total (FCFA)</th></tr></thead>
+        <tbody>
+        <tr th:each="v : ${ventes}">
+            <td><a th:href="@{/ventes/{id}/ticket(id=${v.id})}" th:text="${v.id}"></a></td>
+            <td th:text="${#temporals.format(v.dateVente, 'HH:mm')}"></td>
+            <td th:text="${v.vendeur.nomComplet}"></td>
+            <td><span th:each="l, st : ${v.lignes}" th:text="${l.quantite + ' x ' + l.medicament.nom + (st.last ? '' : ', ')}"></span></td>
+            <td th:text="${#numbers.formatDecimal(v.total, 1, 'WHITESPACE', 0, 'COMMA')}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(ventes)}"><td colspan="5" class="text-muted text-center">Aucune vente ce jour-là.</td></tr>
+        </tbody>
+    </table>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

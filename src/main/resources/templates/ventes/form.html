@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Nouvelle vente')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4" style="max-width: 800px;">
+    <h1 class="h3 mb-3">Vente au comptoir</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form th:action="@{/ventes}" method="post">
+        <div id="lignes">
+            <div class="row g-2 mb-2 ligne">
+                <div class="col-md-8">
+                    <select class="form-select" name="lignes[0].medicamentId">
+                        <option value="">-- Médicament --</option>
+                        <option th:each="m : ${medicaments}" th:value="${m.id}"
+                                th:text="${m.nom + ' (' + m.dci + ') – ' + #numbers.formatDecimal(m.prix, 1, 'WHITESPACE', 0, 'COMMA') + ' FCFA' + (m.surOrdonnance ? ' [ORDONNANCE]' : '')}"></option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input class="form-control" type="number" min="1" name="lignes[0].quantite" placeholder="Quantité">
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary mb-3" onclick="ajouterLigne()">+ Ajouter un médicament</button>
+        <div class="mb-3">
+            <label class="form-label">N° d'ordonnance (obligatoire pour les médicaments sous ordonnance)</label>
+            <input class="form-control" name="numeroOrdonnance" th:value="${form.numeroOrdonnance}">
+        </div>
+        <button class="btn btn-success" type="submit">Valider la vente</button>
+        <a class="btn btn-outline-secondary" th:href="@{/ventes}">Annuler</a>
+    </form>
+</div>
+<script>
+    let indice = 1;
+    function ajouterLigne() {
+        const modele = document.querySelector('.ligne').cloneNode(true);
+        modele.querySelectorAll('select, input').forEach(e => {
+            e.name = e.name.replace(/\[\d+\]/, '[' + indice + ']');
+            e.value = '';
+        });
+        document.getElementById('lignes').appendChild(modele);
+        indice++;
+    }
+</script>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

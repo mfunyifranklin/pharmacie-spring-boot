@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Erreur')}"></head>
+<body>
+<div class="container text-center" style="margin-top: 12vh;">
+    <h1 class="display-4 text-danger" th:text="${status} ?: 'Erreur'">Erreur</h1>
+    <p class="lead" th:switch="${status}">
+        <span th:case="403">Accès refusé : votre rôle ne permet pas d'accéder à cette page.</span>
+        <span th:case="404">La page ou la ressource demandée est introuvable.</span>
+        <span th:case="*" th:text="${message} ?: 'Une erreur est survenue.'">Une erreur est survenue.</span>
+    </p>
+    <a class="btn btn-success" th:href="@{/}">Retour à l'accueil</a>
+</div>
+</body>
+</html>

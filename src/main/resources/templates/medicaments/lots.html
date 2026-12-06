@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Lots')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <h1 class="h3" th:text="'Lots de ' + ${medicament.nom}"></h1>
+    <p class="text-muted">Stock vendable (hors lots périmés) : <strong th:text="${stock}"></strong></p>
+    <table class="table table-sm table-bordered">
+        <thead class="table-light"><tr><th>N° de lot</th><th>Quantité</th><th>Péremption</th><th>État</th></tr></thead>
+        <tbody>
+        <tr th:each="l : ${lots}" th:classappend="${l.perime} ? 'table-danger'">
+            <td th:text="${l.numero}"></td>
+            <td th:text="${l.quantite}"></td>
+            <td th:text="${#temporals.format(l.datePeremption, 'dd/MM/yyyy')}"></td>
+            <td th:text="${l.perime} ? 'PÉRIMÉ (non vendable)' : (${l.joursRestants} + ' jours restants')"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(lots)}"><td colspan="4" class="text-muted">Aucun lot enregistré.</td></tr>
+        </tbody>
+    </table>
+    <a class="btn btn-outline-secondary" th:href="@{/medicaments}">Retour</a>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

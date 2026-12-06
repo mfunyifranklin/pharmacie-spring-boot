@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Alertes')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <h1 class="h3 mb-4">Alertes</h1>
+
+    <h2 class="h5 text-warning">Stock minimum atteint</h2>
+    <table class="table table-sm table-bordered">
+        <thead class="table-light"><tr><th>Médicament</th><th>Stock vendable</th><th>Stock minimum</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="m : ${stockBas}">
+            <td th:text="${m.nom + ' (' + m.dci + ')'}"></td>
+            <td th:text="${stocks[m.id]}"></td>
+            <td th:text="${m.stockMinimum}"></td>
+            <td><a class="btn btn-sm btn-outline-success" th:href="@{/approvisionnements/nouveau}">Réapprovisionner</a></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(stockBas)}"><td colspan="4" class="text-muted">Aucune alerte de stock.</td></tr>
+        </tbody>
+    </table>
+
+    <h2 class="h5 text-warning mt-4" th:text="'Lots périmant dans moins de ' + ${jours} + ' jours'"></h2>
+    <table class="table table-sm table-bordered">
+        <thead class="table-light"><tr><th>Médicament</th><th>Lot</th><th>Quantité</th><th>Péremption</th><th>Jours restants</th></tr></thead>
+        <tbody>
+        <tr th:each="l : ${lotsProches}">
+            <td th:text="${l.medicament.nom}"></td><td th:text="${l.numero}"></td><td th:text="${l.quantite}"></td>
+            <td th:text="${#temporals.format(l.datePeremption, 'dd/MM/yyyy')}"></td><td th:text="${l.joursRestants}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(lotsProches)}"><td colspan="5" class="text-muted">Aucun lot proche de la péremption.</td></tr>
+        </tbody>
+    </table>
+
+    <h2 class="h5 text-danger mt-4">Lots périmés encore en stock (à retirer)</h2>
+    <table class="table table-sm table-bordered">
+        <thead class="table-light"><tr><th>Médicament</th><th>Lot</th><th>Quantité</th><th>Péremption</th></tr></thead>
+        <tbody>
+        <tr th:each="l : ${lotsPerimes}" class="table-danger">
+            <td th:text="${l.medicament.nom}"></td><td th:text="${l.numero}"></td><td th:text="${l.quantite}"></td>
+            <td th:text="${#temporals.format(l.datePeremption, 'dd/MM/yyyy')}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(lotsPerimes)}"><td colspan="4" class="text-muted">Aucun lot périmé en stock.</td></tr>
+        </tbody>
+    </table>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Nouveau compte')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4" style="max-width: 640px;">
+    <h1 class="h3 mb-3">Nouveau compte utilisateur</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form th:action="@{/utilisateurs}" th:object="${utilisateur}" method="post">
+        <div class="mb-3"><label class="form-label">Nom d'utilisateur</label>
+            <input class="form-control" th:field="*{username}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{username}"></div></div>
+        <div class="mb-3"><label class="form-label">Nom complet</label>
+            <input class="form-control" th:field="*{nomComplet}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{nomComplet}"></div></div>
+        <div class="mb-3"><label class="form-label">Mot de passe (6 caractères minimum)</label>
+            <input class="form-control" type="password" th:field="*{password}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{password}"></div></div>
+        <div class="mb-3"><label class="form-label">Rôle</label>
+            <select class="form-select" th:field="*{role}" th:errorclass="is-invalid">
+                <option value="">-- Choisir --</option>
+                <option th:each="r : ${roles}" th:value="${r}" th:text="${r.libelle}"></option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{role}"></div></div>
+        <button class="btn btn-success" type="submit">Créer le compte</button>
+        <a class="btn btn-outline-secondary" th:href="@{/utilisateurs}">Annuler</a>
+    </form>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

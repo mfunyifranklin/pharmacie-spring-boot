@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Fournisseurs')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 m-0">Fournisseurs</h1>
+        <a class="btn btn-success" th:href="@{/fournisseurs/nouveau}">+ Nouveau fournisseur</a>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="row g-2 mb-3" th:action="@{/fournisseurs}" method="get">
+        <div class="col-auto"><input class="form-control" name="q" th:value="${q}" placeholder="Rechercher par nom"></div>
+        <div class="col-auto"><button class="btn btn-outline-success" type="submit">Rechercher</button></div>
+    </form>
+    <table class="table table-striped align-middle">
+        <thead class="table-light">
+        <tr><th><a th:href="@{/fournisseurs(q=${q}, dir=${dir == 'asc' ? 'desc' : 'asc'})}">Nom</a></th>
+            <th>Téléphone</th><th>E-mail</th><th>Adresse</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="f : ${page.content}">
+            <td th:text="${f.nom}"></td><td th:text="${f.telephone}"></td>
+            <td th:text="${f.email}"></td><td th:text="${f.adresse}"></td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-primary" th:href="@{/fournisseurs/{id}/modifier(id=${f.id})}">Modifier</a>
+                <form class="d-inline" th:action="@{/fournisseurs/{id}/supprimer(id=${f.id})}" method="post"
+                      onsubmit="return confirm('Supprimer ce fournisseur ?');">
+                    <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${page.empty}"><td colspan="5" class="text-muted text-center">Aucun fournisseur.</td></tr>
+        </tbody>
+    </table>
+    <nav th:replace="~{fragments :: pager(${page}, ${base})}"></nav>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

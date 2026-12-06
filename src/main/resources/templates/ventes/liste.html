@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Ventes')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 m-0">Ventes</h1>
+        <a class="btn btn-success" th:href="@{/ventes/nouvelle}">+ Nouvelle vente</a>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <table class="table table-striped align-middle">
+        <thead class="table-light"><tr><th>N°</th><th>Date</th><th>Vendeur</th><th>Ordonnance</th><th>Total (FCFA)</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="v : ${page.content}">
+            <td th:text="${v.id}"></td>
+            <td th:text="${#temporals.format(v.dateVente, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${v.vendeur.nomComplet}"></td>
+            <td th:text="${v.numeroOrdonnance} ?: '—'"></td>
+            <td th:text="${#numbers.formatDecimal(v.total, 1, 'WHITESPACE', 0, 'COMMA')}"></td>
+            <td><a class="btn btn-sm btn-outline-secondary" th:href="@{/ventes/{id}/ticket(id=${v.id})}">Ticket</a></td>
+        </tr>
+        <tr th:if="${page.empty}"><td colspan="6" class="text-muted text-center">Aucune vente.</td></tr>
+        </tbody>
+    </table>
+    <nav th:replace="~{fragments :: pager(${page}, ${base})}"></nav>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

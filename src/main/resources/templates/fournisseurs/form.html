@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Fournisseur')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4" style="max-width: 640px;">
+    <h1 class="h3 mb-3" th:text="${fournisseur.id == null} ? 'Nouveau fournisseur' : 'Modifier le fournisseur'"></h1>
+    <form th:action="@{/fournisseurs}" th:object="${fournisseur}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3"><label class="form-label">Nom</label>
+            <input class="form-control" th:field="*{nom}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{nom}"></div></div>
+        <div class="mb-3"><label class="form-label">Téléphone</label>
+            <input class="form-control" th:field="*{telephone}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{telephone}"></div></div>
+        <div class="mb-3"><label class="form-label">E-mail</label>
+            <input class="form-control" th:field="*{email}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{email}"></div></div>
+        <div class="mb-3"><label class="form-label">Adresse</label>
+            <input class="form-control" th:field="*{adresse}"></div>
+        <button class="btn btn-success" type="submit">Enregistrer</button>
+        <a class="btn btn-outline-secondary" th:href="@{/fournisseurs}">Annuler</a>
+    </form>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

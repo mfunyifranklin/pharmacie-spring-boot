@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Ordonnance')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4" style="max-width: 640px;">
+    <h1 class="h3 mb-3" th:text="${ordonnance.id == null} ? 'Nouvelle ordonnance' : 'Modifier l\'ordonnance'"></h1>
+    <form th:action="@{/ordonnances}" th:object="${ordonnance}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3"><label class="form-label">Numéro d'ordonnance</label>
+            <input class="form-control" th:field="*{numero}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{numero}"></div></div>
+        <div class="mb-3"><label class="form-label">Patient</label>
+            <input class="form-control" th:field="*{patient}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{patient}"></div></div>
+        <div class="mb-3"><label class="form-label">Médecin prescripteur</label>
+            <input class="form-control" th:field="*{medecin}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{medecin}"></div></div>
+        <div class="mb-3"><label class="form-label">Date de l'ordonnance</label>
+            <input class="form-control" type="date" th:field="*{dateOrdonnance}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:errors="*{dateOrdonnance}"></div></div>
+        <button class="btn btn-success" type="submit">Enregistrer</button>
+        <a class="btn btn-outline-secondary" th:href="@{/ordonnances}">Annuler</a>
+    </form>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

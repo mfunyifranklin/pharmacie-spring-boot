@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
+<head th:replace="~{fragments :: head('Approvisionnements')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 m-0">Approvisionnements</h1>
+        <a class="btn btn-success" th:href="@{/approvisionnements/nouveau}">+ Nouvelle réception</a>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <table class="table table-striped">
+        <thead class="table-light"><tr><th>Date</th><th>Fournisseur</th><th>Médicament</th><th>Lot</th><th>Quantité</th><th>Péremption</th></tr></thead>
+        <tbody>
+        <tr th:each="a : ${page.content}">
+            <td th:text="${#temporals.format(a.dateApprovisionnement, 'dd/MM/yyyy')}"></td>
+            <td th:text="${a.fournisseur.nom}"></td><td th:text="${a.medicament.nom}"></td>
+            <td th:text="${a.numeroLot}"></td><td th:text="${a.quantite}"></td>
+            <td th:text="${#temporals.format(a.datePeremption, 'dd/MM/yyyy')}"></td>
+        </tr>
+        <tr th:if="${page.empty}"><td colspan="6" class="text-muted text-center">Aucun approvisionnement.</td></tr>
+        </tbody>
+    </table>
+    <nav th:replace="~{fragments :: pager(${page}, ${base})}"></nav>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>

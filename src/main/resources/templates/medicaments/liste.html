@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" lang="fr">
+<head th:replace="~{fragments :: head('Médicaments')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 m-0">Catalogue des médicaments</h1>
+        <a class="btn btn-success" sec:authorize="hasAnyRole('PHARMACIEN','ADMIN')" th:href="@{/medicaments/nouveau}">+ Nouveau médicament</a>
+    </div>
+    <div th:replace="~{fragments :: messages}"></div>
+    <form class="row g-2 mb-3" th:action="@{/medicaments}" method="get">
+        <div class="col-auto"><input class="form-control" name="q" th:value="${q}" placeholder="Rechercher (nom ou DCI)"></div>
+        <div class="col-auto"><button class="btn btn-outline-success" type="submit">Rechercher</button></div>
+    </form>
+    <table class="table table-striped align-middle">
+        <thead class="table-light">
+        <tr>
+            <th><a th:href="@{/medicaments(q=${q}, sort='nom', dir=${dir == 'asc' ? 'desc' : 'asc'})}">Nom</a></th>
+            <th><a th:href="@{/medicaments(q=${q}, sort='dci', dir=${dir == 'asc' ? 'desc' : 'asc'})}">DCI</a></th>
+            <th><a th:href="@{/medicaments(q=${q}, sort='forme', dir=${dir == 'asc' ? 'desc' : 'asc'})}">Forme</a></th>
+            <th><a th:href="@{/medicaments(q=${q}, sort='prix', dir=${dir == 'asc' ? 'desc' : 'asc'})}">Prix (FCFA)</a></th>
+            <th>Stock vendable</th><th>Stock min.</th><th>Ordonnance</th><th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="m : ${page.content}">
+            <td th:text="${m.nom}"></td>
+            <td th:text="${m.dci}"></td>
+            <td th:text="${m.forme}"></td>
+            <td th:text="${#numbers.formatDecimal(m.prix, 1, 'WHITESPACE', 0, 'COMMA')}"></td>
+            <td><span class="badge" th:classappend="${stocks[m.id] le m.stockMinimum} ? 'text-bg-danger' : 'text-bg-success'" th:text="${stocks[m.id]}"></span></td>
+            <td th:text="${m.stockMinimum}"></td>
+            <td th:text="${m.surOrdonnance} ? 'Oui' : 'Non'"></td>
+            <td class="text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" th:href="@{/medicaments/{id}/lots(id=${m.id})}">Lots</a>
+                <span sec:authorize="hasAnyRole('PHARMACIEN','ADMIN')">
+                    <a class="btn btn-sm btn-outline-primary" th:href="@{/medicaments/{id}/modifier(id=${m.id})}">Modifier</a>
+                    <form class="d-inline" th:action="@{/medicaments/{id}/supprimer(id=${m.id})}" method="post"
+                          onsubmit="return confirm('Supprimer définitivement ce médicament ?');">
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                    </form>
+                </span>
+            </td>
+        </tr>
+        <tr th:if="${page.empty}"><td colspan="8" class="text-muted text-center">Aucun médicament trouvé.</td></tr>
+        </tbody>
+    </table>
+    <nav th:replace="~{fragments :: pager(${page}, ${base})}"></nav>
+</div>
+<scripts th:replace="~{fragments :: scripts}"></scripts>
+</body>
+</html>
